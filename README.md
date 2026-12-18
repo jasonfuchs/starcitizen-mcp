@@ -67,6 +67,10 @@ Use the compiled binary (`target/release/starcitizen-mcp`):
 
 All logs are written to **stderr** so stdout remains a clean JSON-RPC stream.
 
+### Telemetry passphrase (newer 5.x PTU builds)
+
+Builds such as `13461600` require `authorization: Bearer <passphrase>`. When `STAR_CITIZEN_PASSPHRASE` is not set, the server automatically reads `GameTelemetryPassphrase` from `<channel>/user/client/0/Profiles/default/attributes.xml` (derived from `STAR_CITIZEN_GAME_LOG`'s directory) on every (re)connection, so regenerating the token in the pause menu is picked up automatically. You can also set a fixed token in `user.cfg` with `server.game.telemetry.passphrase=your-token`.
+
 ### Configuration (XDG + env vars)
 
 Environment variables can be set directly in the MCP client config or in `${XDG_CONFIG_HOME:-~/.config}/starcitizen-mcp/env` (`KEY=VALUE` per line):
@@ -78,7 +82,9 @@ Environment variables can be set directly in the MCP client config or in `${XDG_
 | `STAR_CITIZEN_STALE_MS` | `3000` | Section staleness threshold (ms) |
 | `STAR_CITIZEN_BACKOFF_MS` | `1000` | Initial reconnect backoff (ms) |
 | `STAR_CITIZEN_MAX_BACKOFF_MS` | `15000` | Max reconnect backoff (ms) |
-| `STAR_CITIZEN_GAME_LOG` | `~/Documents/Star Citizen/LIVE/Game.log` | Log path for diagnostics |
+| `STAR_CITIZEN_GAME_LOG` | `~/Documents/Star Citizen/LIVE/Game.log` | Log path for diagnostics (also used to locate `user/client/0/Profiles/default/attributes.xml`) |
+| `STAR_CITIZEN_PASSPHRASE` | auto-detected | Bearer token for builds that require `authorization: Bearer <passphrase>` |
+| `STAR_CITIZEN_ATTRIBUTES_PATH` | `<channel>/user/client/0/Profiles/default/attributes.xml` | Profile file containing `GameTelemetryPassphrase` |
 | `STAR_CITIZEN_ALLOW_DANGEROUS` | `false` | Skip confirmation on dangerous actions |
 | `STAR_CITIZEN_HYDROGEN_LOW` | — | Optional raw-unit low hydrogen alert threshold |
 | `STAR_CITIZEN_QUANTUM_LOW` | — | Optional raw-unit low quantum alert threshold |

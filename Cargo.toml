@@ -15,6 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0"
+dirs = "7.0"
 prost = "0.14"
 rmcp = { version = "3.16", features = ["server", "client", "transport-io", "macros"] }
 serde = { version = "1.0", features = ["derive"] }

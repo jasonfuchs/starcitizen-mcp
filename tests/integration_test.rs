@@ -499,3 +499,40 @@ async fn mcp_resource_subscription_delivers_update_notifications() {
     integration.shutdown().await;
     server_handle.abort();
 }
+
+#[test]
+fn parses_telemetry_passphrase_from_profile_attributes() {
+    let xml = r#"<Attributes Version="35">
+      <Attr name="GameTelemetryEnabled" value="1"/>
+      <Attr name="GameTelemetryPassphrase" value="rapid-plume-bear"/>
+    </Attributes>"#;
+    assert_eq!(
+        starcitizen_mcp::client::parse_attribute(xml, "GameTelemetryPassphrase").as_deref(),
+        Some("rapid-plume-bear")
+    );
+    assert_eq!(
+        starcitizen_mcp::client::parse_attribute(r#"<Attr name="GameTelemetryPassphrase" value=""/>"#, "GameTelemetryPassphrase"),
+        None
+    );
+}
+
+#[test]
+fn detects_most_recently_active_channel_in_documents() {
+    let tmp = std::env::temp_dir().join(format!("sc-docs-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+    let ptu = tmp.join("Star Citizen/PTU");
+    let live = tmp.join("Star Citizen/LIVE");
+    std::fs::create_dir_all(&ptu).unwrap();
+    std::fs::create_dir_all(&live).unwrap();
+    std::fs::write(live.join("Game.log"), "old").unwrap();
+    std::thread::sleep(Duration::from_millis(20));
+    std::fs::write(ptu.join("Game.log"), "new").unwrap();
+
+    let detected = starcitizen_mcp::config::detect_channel_in(&tmp).unwrap();
+    assert_eq!(detected, ptu);
+
+    std::fs::write(live.join("Game.log"), "newest").unwrap();
+    let detected = starcitizen_mcp::config::detect_channel_in(&tmp).unwrap();
+    assert_eq!(detected, live);
+    let _ = std::fs::remove_dir_all(&tmp);
+}

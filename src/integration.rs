@@ -38,7 +38,7 @@ impl StarCitizenIntegration {
         let (events_tx, _) = broadcast::channel(256);
         let (changes_tx, _) = broadcast::channel(512);
         let endpoint = format!("http://{}:{}", config.host, config.port);
-        let executor = GrpcExecutor::new(endpoint);
+        let executor = GrpcExecutor::new(endpoint, config.clone());
         let actions = Arc::new(Mutex::new(ActionManager::new(
             executor.clone(),
             config.allow_dangerous,
