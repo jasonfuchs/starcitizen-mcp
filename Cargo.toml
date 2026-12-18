@@ -1,0 +1,32 @@
+[package]
+name = "starcitizen-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "Standalone MCP server exposing Star Citizen gRPC telemetry and triggerable actions"
+license = "MIT"
+
+[lib]
+name = "starcitizen_mcp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "starcitizen-mcp"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+prost = "0.14"
+rmcp = { version = "3.16", features = ["server", "client", "transport-io", "macros"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tonic = { version = "0.14", features = ["transport"] }
+tonic-prost = "0.14"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[build-dependencies]
+tonic-prost-build = "0.14"
