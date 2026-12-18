@@ -6,7 +6,7 @@ Built with:
 - **[tonic](https://github.com/hyperium/tonic)** + **prost** for native HTTP/2 gRPC communication with Star Citizen's local telemetry service (`127.0.0.1:2942`).
 - **[rmcp](https://github.com/modelcontextprotocol/rust-sdk)** (official Rust MCP SDK) for the MCP server over stdio.
 
-This crate is the standalone Rust counterpart to the telemetry integration in the [Yoyo](../yoyo) voice assistant. Both can be used independently.
+This crate is the standalone Rust counterpart to the telemetry integration in the [Yoyo](https://github.com/jasonfuchs/yoyo) voice assistant. Both can be used independently.
 
 ---
 
